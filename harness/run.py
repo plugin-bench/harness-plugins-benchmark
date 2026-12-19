@@ -399,6 +399,16 @@ def check_skill(args) -> str | None:
     return None
 
 
+LIMIT_HIT = threading.Event()  # set once a run hits the account limit: every later run would fail too
+
+
+def hit_limit(agent_result: dict) -> bool:
+    """The agent stopped on the account's usage limit, not on the task: such a run must not count as a failure."""
+    a = agent_result.get("agent") or {}
+    text = f"{a.get('result', '')} {agent_result.get('stderr_tail', '')} {agent_result.get('agent_raw_stdout', '')}".lower()
+    return "hit your" in text and "limit" in text
+
+
 def run_once(
     task_dir: Path,
     image: str,
@@ -412,6 +422,8 @@ def run_once(
     timeout: int,
     invocation: dict | None = None,
 ) -> dict:
+    if LIMIT_HIT.is_set():
+        raise RuntimeError("skipped: account usage limit reached")
     with tempfile.TemporaryDirectory(prefix=f"benchmark-{task_dir.name}-") as tmp:
         workdir = Path(tmp) / "project"
         out = Path(tmp) / "out"
@@ -421,6 +433,9 @@ def run_once(
             shutil.copytree(task_dir / "project", workdir)
 
         agent_result = run_agent(image, task_dir, plugin, workdir, out, model, allowed_hosts, timeout, invocation)
+        if hit_limit(agent_result):
+            LIMIT_HIT.set()
+            raise RuntimeError("account usage limit reached: run discarded, no new runs start")
         score_result = score(image, task_dir, workdir, out)
         if (out / "agent.diff").exists():
             agent_result["diff"] = diff_stats((out / "agent.diff").read_text(errors="replace"))

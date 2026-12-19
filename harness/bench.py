@@ -65,7 +65,7 @@ _base_lock = threading.Lock()
 
 def run_instance(args, name, row, allowed) -> list:
     """Both prompt variants of one task, then free its (large) image."""
-    if args.stop_at and datetime.datetime.now() >= args.stop_at:
+    if (args.stop_at and datetime.datetime.now() >= args.stop_at) or run.LIMIT_HIT.is_set():
         return []
     failed, dirs, bases = [], [], []  # bases: one entry per acquired use, released at the end
     for variant in args.prompt.split(","):

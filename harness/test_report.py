@@ -99,10 +99,16 @@ def test_plugin_info():
         assert check(p, "x:nope") and check(p, "y:s") and check(None, "x:s") and check(p, "x:s", True)
 
 
+def test_hit_limit():  # a run stopped by the account limit is discarded, not scored as a failure
+    assert run.hit_limit({"agent": {"is_error": True, "result": "You've hit your 5-hour limit · resets 9:10pm (UTC)"}})
+    assert not run.hit_limit({"agent": {"result": "Fixed the rate limit bug"}})
+
+
 if __name__ == "__main__":
     test_variants_do_not_mix()
     test_cross_task()
     test_plugins_and_models_do_not_mix()
     test_asked_column()
     test_plugin_info()
+    test_hit_limit()
     print("ok")

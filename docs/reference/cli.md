@@ -46,6 +46,11 @@ How the agent reaches the plugin:
 | `--invoke-skill PLUGIN:SKILL` | The task starts with `/PLUGIN:SKILL`, as if typed by hand. | One skill, especially one meant to be called by hand. |
 | `--no-guidance` | Nothing: the plugin must trigger on its own. | Whether the plugin's hooks and skill descriptions trigger on their own. |
 
+Several `run` processes can go at once (for example one per invocation mode): they share the network proxy.
+If a run stops on your account's usage limit, the bench discards it (it would count as a failure) and starts no new
+run; the runs already going finish. After the reset, run again with `--ids` set to the tasks left unfinished (treatment
+runs are not topped up: a task given twice gets twice the runs; baselines are, through the pool).
+
 ## `report`
 
 ```bash
