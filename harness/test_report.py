@@ -39,12 +39,14 @@ def test_cross_task():
         p = {"name": "a", "version": "1", "invocation": "hint"}
         for task, (kb, kt) in {"x__y-1": (1, 3), "x__y-1--vague": (0, 1), "z__w-2": (2, 2)}.items():
             for i in range(3):
-                write(d, task, "baseline", i, i < kb, model=MODEL, agent={"total_cost_usd": 1.0})
-                write(d, task, "treatment", i, i < kt, model=MODEL, plugin=p, agent={"total_cost_usd": 1.5})
+                diff = lambda n: {"files": 1, "added": n, "removed": 0, "test_added": 0, "test_removed": 0}
+                write(d, task, "baseline", i, i < kb, model=MODEL, agent={"total_cost_usd": 1.0}, duration_s=100, diff=diff(10))
+                write(d, task, "treatment", i, i < kt, model=MODEL, plugin=p, agent={"total_cost_usd": 1.5}, duration_s=50, diff=diff(5))
+            write(d, task, "baseline", 3, i < kb, model=MODEL, agent={"total_cost_usd": 1.0}, duration_s=100)  # older run, no diff: left out of the lines
         for out in (report(d, "x__y-1,x__y-1--vague,z__w-2"), report(d, None, "--all")):
-            assert "| x__y-1 | 1/3 | 3/3 | +67 pts | +50% |" in out, out
-            assert "| **mean, all prompts** (3) | 3/9 | 6/9 | +33.3 pts [" in out, out
-            assert "| **mean, clear prompt** (2) | 3/6 | 5/6 | +33.3 pts" in out, out
+            assert "| x__y-1 | 1/4 | 3/3 | +75 pts | +50% | -50% | n/a | -50% | n/a |" in out, out
+            assert "| **mean, all prompts** (3) | 3/12 | 6/9 | +41.7 pts [" in out, out
+            assert "| **mean, clear prompt** (2) | 3/8 | 5/6 | +45.8 pts" in out, out
 
 
 def test_plugins_and_models_do_not_mix():
@@ -99,6 +101,7 @@ def test_plugin_info():
 
 if __name__ == "__main__":
     test_variants_do_not_mix()
+    test_cross_task()
     test_plugins_and_models_do_not_mix()
     test_asked_column()
     test_plugin_info()

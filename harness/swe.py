@@ -195,6 +195,12 @@ def vague_prompt(statement: str, instance_id: str) -> str:
     return vague
 
 
+def _write(path: Path, text: str) -> None:
+    """Rewrite only on change: benches running side by side read these files (and hash them) while others write them."""
+    if not path.exists() or path.read_text() != text:
+        path.write_text(text)
+
+
 def materialize(row: dict, variant: str) -> Path:
     """Write tasks dir for one (instance, variant in {clear, vague}); idempotent."""
     iid = row["instance_id"].lower()
@@ -202,13 +208,13 @@ def materialize(row: dict, variant: str) -> Path:
     (d / "tests").mkdir(parents=True, exist_ok=True)
     statement = row["problem_statement"]
     text = statement if variant == "clear" else vague_prompt(statement, row["instance_id"])
-    (d / "task.md").write_text(TASK_PREFIX + text)
-    (d / "task.json").write_text(json.dumps(
+    _write((d / "task.md"), TASK_PREFIX + text)
+    _write((d / "task.json"), json.dumps(
         {"mode": "image", "source": "swe-rebench", "language": LANGUAGE, "variant": variant,
          "instance_id": row["instance_id"], "base_image": row["docker_image"]}, indent=2))
-    (d / "Dockerfile").write_text(DOCKERFILE.format(image=row["docker_image"]))
-    (d / "tests" / "test_patch.diff").write_text(row["test_patch"])
-    (d / "tests" / "spec.json").write_text(json.dumps(
+    _write((d / "Dockerfile"), DOCKERFILE.format(image=row["docker_image"]))
+    _write((d / "tests" / "test_patch.diff"), row["test_patch"])
+    _write((d / "tests" / "spec.json"), json.dumps(
         {"fail_to_pass": _listish(row["FAIL_TO_PASS"]), "pass_to_pass": _listish(row["PASS_TO_PASS"])}))
     (d / "tests" / "run.sh").write_text(RUN_SH.replace("{test_cmd}", row["install_config"]["test_cmd"]))
     return d

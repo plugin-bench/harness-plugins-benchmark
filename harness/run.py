@@ -53,17 +53,33 @@ def ensure_proxy(allowed_hosts: list[str]) -> None:
     the agent can reach the Anthropic API and nothing else. The bench daemon runs with
     iptables off (see README), so there is no NAT either. Recreated every invocation so
     the allowlist always matches the flags."""
-    lock = open("/tmp/benchmark.lock", "w")  # one bench process at a time: sweep() and the shared proxy would break the other
+    # Bench processes can run side by side and share the proxy. The first one (exclusive lock) cleans up and
+    # starts the proxy, then every one holds a shared lock; only the last one out sweeps, since sweep() removes
+    # every bench container. ponytail: a later process trusts the first one's allowlist, and a non-last process
+    # killed by a signal leaves its own containers to finish.
+    lock = open("/tmp/benchmark.lock", "a")
+    ensure_proxy.lock = lock  # held until exit
+    def last_out(remove_proxy=True):
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return  # another bench is still running
+        sweep(remove_proxy)
+    def _term(*_):  # sys.exit would only unwind the main thread, which waits on workers: clean up and leave hard
+        last_out()
+        os._exit(143)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        sys.exit("another benchmark process is running (/tmp/benchmark.lock)")
-    ensure_proxy.lock = lock  # held until exit
+        fcntl.flock(lock, fcntl.LOCK_SH)  # waits until the first process has the proxy up
+        print("[proxy] sharing the proxy of a bench already running", flush=True)
+        atexit.register(last_out)
+        signal.signal(signal.SIGTERM, _term)
+        signal.signal(signal.SIGINT, _term)
+        preflight(allowed_hosts)
+        return
     sweep()  # leftovers of a crashed earlier run
-    atexit.register(sweep, True)
-    def _term(*_):  # sys.exit would only unwind the main thread, which waits on workers: clean up and leave hard
-        sweep(True)
-        os._exit(143)
+    atexit.register(last_out)
     signal.signal(signal.SIGTERM, _term)
     signal.signal(signal.SIGINT, _term)
     subprocess.run(["docker", "network", "create", "--internal", "--subnet", SUBNET,
@@ -87,6 +103,7 @@ def ensure_proxy(allowed_hosts: list[str]) -> None:
         check=True, capture_output=True,
     )
     preflight(allowed_hosts)
+    fcntl.flock(lock, fcntl.LOCK_SH)  # proxy is up: let other benches in
 
 
 def preflight(allowed_hosts: list[str]) -> None:
@@ -286,6 +303,21 @@ def run_agent(image: str, task_dir: Path, plugin: Path | None, workdir: Path, ou
     return result
 
 
+def diff_stats(diff: str) -> dict:
+    """Lines the agent added and removed, test files apart (a path with "test" in it)."""
+    stats = {"files": 0, "added": 0, "removed": 0, "test_added": 0, "test_removed": 0}
+    is_test = False
+    for line in diff.splitlines():
+        if line.startswith("diff --git "):
+            stats["files"] += 1
+            is_test = "test" in line.rsplit(" b/", 1)[-1].lower()
+        elif line.startswith(("+++", "---")):
+            continue
+        elif line[:1] in "+-" and line:
+            stats[("test_" if is_test else "") + ("added" if line[0] == "+" else "removed")] += 1
+    return stats
+
+
 def score(image: str, task_dir: Path, workdir: Path, out: Path) -> dict:
     tests_dir = task_dir / "tests"
     if not tests_dir.exists():
@@ -390,6 +422,8 @@ def run_once(
 
         agent_result = run_agent(image, task_dir, plugin, workdir, out, model, allowed_hosts, timeout, invocation)
         score_result = score(image, task_dir, workdir, out)
+        if (out / "agent.diff").exists():
+            agent_result["diff"] = diff_stats((out / "agent.diff").read_text(errors="replace"))
 
         report = {
             "run_id": str(uuid.uuid4()),

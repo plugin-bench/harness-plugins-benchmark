@@ -147,6 +147,30 @@ def cost_ratio(b: list[dict], t: list[dict]) -> float | None:
     return ct / cb - 1 if cb and ct is not None else None
 
 
+def ratio(key):
+    """Relative change of the mean of key(run) between arms; runs where key is None (older reports) are left out."""
+    def stat(b: list[dict], t: list[dict]) -> float | None:
+        mb, mt = (mean_or_none([key(r) for r in rs]) for rs in (b, t))
+        return mt / mb - 1 if mb and mt is not None else None
+    return stat
+
+
+def code_lines(r: dict) -> int | None:
+    d = r.get("diff")
+    return None if d is None else d["added"] + d["removed"]
+
+
+# (column, stat, unit): pass is in points, the rest in % of the baseline
+STATS = [
+    ("pass delta", lambda b, t: passed(t) - passed(b), " pts"),
+    ("cost delta", lambda b, t: cost_ratio(b, t), "%"),
+    ("time delta", ratio(lambda r: r.get("duration_s")), "%"),
+    ("output tokens delta", ratio(lambda r: (r.get("agent") or {}).get("usage", {}).get("output_tokens")), "%"),
+    ("code lines delta", ratio(code_lines), "%"),
+    ("test lines delta", ratio(lambda r: None if r.get("diff") is None else r["diff"]["test_added"] + r["diff"]["test_removed"]), "%"),
+]
+
+
 def effect(pairs: list[tuple[str, list, list]], stat) -> float | None:
     """Mean over tasks of stat(baseline runs, treatment runs): every task weighs the same."""
     return mean_or_none([stat(b, t) for _, b, t in pairs])
@@ -184,12 +208,13 @@ def cross_task(tasks: list[str], model: str, plugin: str | None, reports_dir: Pa
         pairs = [(task, conds["baseline"], conds[c]) for task, conds in sorted(by_task.items()) if conds.get("baseline") and conds.get(c)]
         missing = [task for task, conds in by_task.items() if conds.get(c) and not conds.get("baseline")]
         print(f"## {c}\n")
-        print("| task | baseline passed | treatment passed | pass delta | cost delta |")
-        print("|---|---|---|---|---|")
+        print("| task | baseline passed | treatment passed | " + " | ".join(n for n, _, _ in STATS) + " |")
+        print("|---|---|---|" + "---|" * len(STATS))
         for task, b, t in pairs:
             few |= {task} if min(len(b), len(t)) < MIN_RUNS else set()
             kb, kt = round(passed(b) * len(b)), round(passed(t) * len(t))
-            print(f"| {task} | {kb}/{len(b)} | {kt}/{len(t)} | {delta(passed(t), passed(b), pts=True)} | {'n/a' if (r := cost_ratio(b, t)) is None else f'{r * 100:+.0f}%'} |")
+            cells = ["n/a" if (v := stat(b, t)) is None else f"{v * 100:+.0f}{unit}" for _, stat, unit in STATS]
+            print(f"| {task} | {kb}/{len(b)} | {kt}/{len(t)} | " + " | ".join(cells) + " |")
         subsets = [("all prompts", pairs)]
         clear, vague = [p for p in pairs if not p[0].endswith("--vague")], [p for p in pairs if p[0].endswith("--vague")]
         if clear and vague:
@@ -199,10 +224,10 @@ def cross_task(tasks: list[str], model: str, plugin: str | None, reports_dir: Pa
             kb = sum(round(passed(b) * len(b)) for _, b, _ in sub)
             kt = sum(round(passed(t) * len(t)) for _, _, t in sub)
             cells = []
-            for stat, unit in ((lambda b, t: passed(t) - passed(b), " pts"), (cost_ratio, "%")):
+            for _, stat, unit in STATS:
                 e, ci = effect(sub, stat), bootstrap(sub, stat)
                 cells.append("n/a" if e is None else f"{e * 100:+.1f}{unit}" + (f" [{ci[0] * 100:+.1f}, {ci[1] * 100:+.1f}]" if ci else ""))
-            print(f"| **mean, {name}** ({len(sub)}) | {kb}/{nb} | {kt}/{nt} | {cells[0]} | {cells[1]} |")
+            print(f"| **mean, {name}** ({len(sub)}) | {kb}/{nb} | {kt}/{nt} | " + " | ".join(cells) + " |")
         if missing:
             print(f"\nNo baseline for: {', '.join(missing)}")
         print()

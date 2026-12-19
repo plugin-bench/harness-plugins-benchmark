@@ -30,14 +30,17 @@ One task proves little. Once a benchmark is done, read every task at once:
 ./bench report --all --plugin my-plugin
 ```
 
-| task | baseline passed | treatment passed | pass delta | cost delta |
-|---|---|---|---|---|
-| org__repo-1 | 8/15 | 13/15 | +33 pts | +1% |
-| org__repo-1--vague | 4/15 | 4/15 | +0 pts | -19% |
-| ... | | | | |
-| **mean, all prompts** (20) | 166/300 | 161/300 | -1.7 pts [-8.0, +5.7] | -3.6% [-8.8, +4.4] |
+| task | baseline passed | treatment passed | pass delta | cost delta | time delta | output tokens delta | code lines delta | test lines delta |
+|---|---|---|---|---|---|---|---|---|
+| org__repo-1 | 8/15 | 13/15 | +33 pts | +1% | -12% | -20% | -45% | +10% |
+| org__repo-1--vague | 4/15 | 4/15 | +0 pts | -19% | -8% | -25% | -30% | n/a |
+| ... | | | | | | | | |
+| **mean, all prompts** (20) | 166/300 | 161/300 | -1.7 pts [-8.0, +5.7] | -3.6% [-8.8, +4.4] | ... | ... | ... | ... |
 
-*Illustrative numbers.* The bracket is the 95% interval: if it contains 0, the benchmark cannot tell the plugin from no
+*Illustrative numbers.* Every delta but the pass rate compares the mean per run, in % of the baseline. **Code lines**
+counts the lines the agent added or removed outside test files, **test lines** those in test files (a path containing
+"test"). Runs made before line counting was added have none and are left out of these two columns; `n/a` means no
+run, or a baseline that changed nothing. The bracket is the 95% interval: if it contains 0, the benchmark cannot tell the plugin from no
 plugin. Each task weighs the same, so one easy task cannot hide a loss elsewhere. Rows for the clear and the vague
 prompt alone follow the mean.
 
