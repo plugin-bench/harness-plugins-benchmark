@@ -19,6 +19,11 @@
   "ok": false,
   "pass_to_pass_broken": 4
  },
+ "20c__ctl-3": {
+  "fail_to_pass": "0/3",
+  "ok": false,
+  "pass_to_pass_broken": 1
+ },
  "3YOURMIND__django-migration-linter-113": {
   "fail_to_pass": "2/2",
   "ok": true,
@@ -199,6 +204,16 @@
   "ok": false,
   "pass_to_pass_broken": 9
  },
+ "LSSTDESC__sacc-79": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 32
+ },
+ "Lightning-AI__litdata-461": {
+  "fail_to_pass": "5/5",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "Lightning-AI__litdata-499": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -294,10 +309,20 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "PennLINC__xcp_d-1433": {
+  "fail_to_pass": "0/2",
+  "ok": false,
+  "pass_to_pass_broken": 8
+ },
  "PennyLaneAI__pennylane-1405": {
   "fail_to_pass": "0/4",
   "ok": false,
   "pass_to_pass_broken": 278
+ },
+ "PennyLaneAI__pennylane-1436": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 71
  },
  "PennyLaneAI__pennylane-2668": {
   "fail_to_pass": "0/10",
@@ -346,6 +371,11 @@
  },
  "PyCQA__isort-1995": {
   "fail_to_pass": "2/2",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "PyCQA__pyflakes-410": {
+  "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
  },
@@ -484,6 +514,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "TDAmeritrade__stumpy-583": {
+  "fail_to_pass": "3/3",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "TDAmeritrade__stumpy-892": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -509,6 +544,11 @@
   "ok": false,
   "pass_to_pass_broken": 4
  },
+ "Textualize__textual-2692": {
+  "fail_to_pass": "0/2",
+  "ok": false,
+  "pass_to_pass_broken": 8
+ },
  "Textualize__textual-3193": {
   "fail_to_pass": "0/21",
   "ok": false,
@@ -518,6 +558,11 @@
   "fail_to_pass": "0/2",
   "ok": false,
   "pass_to_pass_broken": 19
+ },
+ "Textualize__textual-3896": {
+  "fail_to_pass": "4/4",
+  "ok": true,
+  "pass_to_pass_broken": 0
  },
  "Textualize__textual-4210": {
   "fail_to_pass": "1/1",
@@ -573,6 +618,11 @@
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
+ },
+ "Viatorus__quom-34": {
+  "fail_to_pass": "0/2",
+  "ok": false,
+  "pass_to_pass_broken": 8
  },
  "Wortmeister-HQ__zahlwort2num-6": {
   "fail_to_pass": "2/2",
@@ -799,6 +849,16 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "astropy__photutils-1978": {
+  "fail_to_pass": "2/2",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "astropy__pyvo-624": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 114
+ },
  "astropy__specutils-1158": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -834,6 +894,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "awdeorio__mailmerge-79": {
+  "fail_to_pass": "0/13",
+  "ok": false,
+  "pass_to_pass_broken": 20
+ },
  "aws__aws-cli-7413": {
   "fail_to_pass": "2/2",
   "ok": true,
@@ -860,6 +925,11 @@
   "pass_to_pass_broken": 0
  },
  "beetbox__beets-3702": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "beetbox__beets-3863": {
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
@@ -1059,6 +1129,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "collective__zpretty-36": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "commitizen-tools__commitizen-539": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -1136,6 +1211,11 @@
  },
  "creare-com__podpac-221": {
   "fail_to_pass": "2/2",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "creare-com__podpac-328": {
+  "fail_to_pass": "6/6",
   "ok": true,
   "pass_to_pass_broken": 0
  },
@@ -1229,6 +1309,16 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "dask__dask-7734": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "dask__dask-8253": {
+  "fail_to_pass": "42/42",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "dask__dask-ml-622": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -1245,6 +1335,11 @@
   "pass_to_pass_broken": 0
  },
  "datalad__datalad-next-518": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "datalad__datalad-next-681": {
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
@@ -1324,6 +1419,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "duqtools__duqtools-647": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 1
+ },
  "dwavesystems__dimod-331": {
   "fail_to_pass": "1/1",
   "ok": false,
@@ -1366,6 +1466,11 @@
  },
  "earthlab__abc-classroom-369": {
   "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 2
+ },
+ "einsteinpy__einsteinpy-383": {
+  "fail_to_pass": "0/2",
   "ok": false,
   "pass_to_pass_broken": 2
  },
@@ -1444,6 +1549,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "encode__httpx-2990": {
+  "fail_to_pass": "3/3",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "encode__httpx-502": {
   "fail_to_pass": "0/3",
   "ok": false,
@@ -1479,6 +1589,16 @@
   "ok": false,
   "pass_to_pass_broken": 2
  },
+ "ethereum__web3.py-3120": {
+  "fail_to_pass": "0/2",
+  "ok": false,
+  "pass_to_pass_broken": 12
+ },
+ "ethereum__web3.py-3257": {
+  "fail_to_pass": "0/4",
+  "ok": false,
+  "pass_to_pass_broken": 56
+ },
  "ethereum__web3.py-3463": {
   "fail_to_pass": "2/2",
   "ok": true,
@@ -1503,6 +1623,11 @@
   "fail_to_pass": "0/1",
   "ok": false,
   "pass_to_pass_broken": 129
+ },
+ "executablebooks__mdit-py-plugins-119": {
+  "fail_to_pass": "0/3",
+  "ok": false,
+  "pass_to_pass_broken": 413
  },
  "executablebooks__mdit-py-plugins-31": {
   "fail_to_pass": "0/4",
@@ -1669,6 +1794,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "fsspec__filesystem_spec-831": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "geopandas__geopandas-1336": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -1799,6 +1929,16 @@
   "ok": false,
   "pass_to_pass_broken": 74
  },
+ "googleapis__python-storage-298": {
+  "fail_to_pass": "0/2",
+  "ok": false,
+  "pass_to_pass_broken": 281
+ },
+ "googleapis__python-storage-382": {
+  "fail_to_pass": "0/12",
+  "ok": false,
+  "pass_to_pass_broken": 63
+ },
  "googlefonts__ufo2ft-609": {
   "fail_to_pass": "0/2",
   "ok": false,
@@ -1854,6 +1994,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "hazelcast__hazelcast-python-client-381": {
+  "fail_to_pass": "2/2",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "heavenshell__py-doq-85": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -1905,6 +2050,11 @@
   "pass_to_pass_broken": 0
  },
  "hhm970__c10-games-tracker-project-97": {
+  "fail_to_pass": "2/2",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "hhursev__recipe-scrapers-591": {
   "fail_to_pass": "2/2",
   "ok": true,
   "pass_to_pass_broken": 0
@@ -1994,6 +2144,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "inducer__pycparserext-80": {
+  "fail_to_pass": "0/2",
+  "ok": false,
+  "pass_to_pass_broken": 31
+ },
  "inducer__pymbolic-58": {
   "fail_to_pass": "0/1",
   "ok": false,
@@ -2029,6 +2184,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "itamarst__eliot-352": {
+  "fail_to_pass": "7/7",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "iterative__dvc-10441": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -2048,6 +2208,11 @@
   "fail_to_pass": "0/119",
   "ok": false,
   "pass_to_pass_broken": 0
+ },
+ "iterative__dvc-2407": {
+  "fail_to_pass": "2/2",
+  "ok": false,
+  "pass_to_pass_broken": 2
  },
  "iterative__dvc-3315": {
   "fail_to_pass": "1/1",
@@ -2149,6 +2314,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "jpadilla__pyjwt-623": {
+  "fail_to_pass": "0/3",
+  "ok": false,
+  "pass_to_pass_broken": 52
+ },
  "jpadilla__pyjwt-624": {
   "fail_to_pass": "8/8",
   "ok": true,
@@ -2174,7 +2344,17 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "jupyter__nbclient-307": {
+  "fail_to_pass": "32/32",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "jupyter__nbformat-173": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "jupyter__nbgrader-778": {
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
@@ -2309,6 +2489,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "mahmoud__boltons-205": {
+  "fail_to_pass": "2/2",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "mahmoud__boltons-341": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -2316,6 +2501,11 @@
  },
  "makcedward__nlpaug-169": {
   "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "mantidproject__mslice-848": {
+  "fail_to_pass": "2/2",
   "ok": true,
   "pass_to_pass_broken": 0
  },
@@ -2384,6 +2574,11 @@
   "ok": false,
   "pass_to_pass_broken": 20
  },
+ "mdowds__python-mock-firestore-34": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "melexis__warnings-plugin-75": {
   "fail_to_pass": "0/4",
   "ok": false,
@@ -2399,6 +2594,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "microsoft__pybryt-98": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "mie-lab__trackintel-516": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -2406,6 +2606,11 @@
  },
  "miguelgrinberg__python-engineio-108": {
   "fail_to_pass": "7/7",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "mikedh__trimesh-1331": {
+  "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
  },
@@ -2479,6 +2684,11 @@
   "ok": false,
   "pass_to_pass_broken": 195
  },
+ "mozilla__bleach-722": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 105
+ },
  "mpdavis__python-jose-76": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -2486,6 +2696,11 @@
  },
  "mrf345__flask_minify-33": {
   "fail_to_pass": "4/4",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "mrf345__flask_minify-51": {
+  "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
  },
@@ -2569,6 +2784,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "nilearn__nilearn-3098": {
+  "fail_to_pass": "0/2",
+  "ok": false,
+  "pass_to_pass_broken": 18
+ },
  "nilearn__nilearn-3924": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -2603,6 +2823,11 @@
   "fail_to_pass": "2/2",
   "ok": true,
   "pass_to_pass_broken": 0
+ },
+ "nosarthur__gita-241": {
+  "fail_to_pass": "0/4",
+  "ok": false,
+  "pass_to_pass_broken": 68
  },
  "nose-devs__nose2-439": {
   "fail_to_pass": "1/1",
@@ -2663,6 +2888,11 @@
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
+ },
+ "numpy__numpydoc-145": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 40
  },
  "nutechsoftware__alarmdecoder-60": {
   "fail_to_pass": "1/1",
@@ -2839,6 +3069,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "petl-developers__petl-634": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 8
+ },
  "pgmpy__pgmpy-973": {
   "fail_to_pass": "4/4",
   "ok": true,
@@ -2863,6 +3098,21 @@
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
+ },
+ "planetarypy__pvl-64": {
+  "fail_to_pass": "0/2",
+  "ok": false,
+  "pass_to_pass_broken": 81
+ },
+ "planetlabs__planet-client-python-407": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 13
+ },
+ "planetlabs__planet-client-python-621": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 61
  },
  "plone__mr.roboto-123": {
   "fail_to_pass": "1/1",
@@ -2904,6 +3154,11 @@
   "ok": false,
   "pass_to_pass_broken": 9
  },
+ "pre-commit__pre-commit-713": {
+  "fail_to_pass": "2/2",
+  "ok": false,
+  "pass_to_pass_broken": 22
+ },
  "pre-commit__pre-commit-hooks-1039": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -2911,6 +3166,11 @@
  },
  "pre-commit__pre-commit-hooks-1049": {
   "fail_to_pass": "5/5",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "pre-commit__pre-commit-hooks-175": {
+  "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
  },
@@ -2971,6 +3231,11 @@
  },
  "pvlib__pvanalytics-128": {
   "fail_to_pass": "2/2",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "pydap__pydap-195": {
+  "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
  },
@@ -3054,6 +3319,11 @@
   "ok": false,
   "pass_to_pass_broken": 26
  },
+ "pypa__pip-11860": {
+  "fail_to_pass": "7/12",
+  "ok": false,
+  "pass_to_pass_broken": 0
+ },
  "pypa__pip-11987": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -3063,6 +3333,11 @@
   "fail_to_pass": "2/2",
   "ok": true,
   "pass_to_pass_broken": 0
+ },
+ "pypa__setuptools_scm-186": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 10
  },
  "pypa__setuptools_scm-287": {
   "fail_to_pass": "0/1",
@@ -3079,6 +3354,11 @@
   "ok": false,
   "pass_to_pass_broken": 41
  },
+ "pyscript__pyscript-cli-84": {
+  "fail_to_pass": "0/13",
+  "ok": false,
+  "pass_to_pass_broken": 0
+ },
  "pysmt__pysmt-445": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -3093,6 +3373,11 @@
   "fail_to_pass": "0/1",
   "ok": false,
   "pass_to_pass_broken": 4
+ },
+ "python-babel__babel-1100": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
  },
  "python-cmd2__cmd2-1069": {
   "fail_to_pass": "1/1",
@@ -3224,6 +3509,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "pytorch__ignite-1880": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "pytorch__ignite-1976": {
   "fail_to_pass": "12/12",
   "ok": true,
@@ -3309,6 +3599,11 @@
   "ok": false,
   "pass_to_pass_broken": 2
  },
+ "radiocosmology__alpenhorn-269": {
+  "fail_to_pass": "0/9",
+  "ok": false,
+  "pass_to_pass_broken": 2
+ },
  "raiden-network__raiden-contracts-629": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -3384,6 +3679,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "regionmask__regionmask-267": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "repobee__repobee-186": {
   "fail_to_pass": "0/1",
   "ok": false,
@@ -3419,6 +3719,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "rollbar__pyrollbar-468": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "ros-infrastructure__catkin_pkg-151": {
   "fail_to_pass": "0/1",
   "ok": false,
@@ -3433,6 +3738,11 @@
   "fail_to_pass": "0/1",
   "ok": false,
   "pass_to_pass_broken": 22
+ },
+ "sanic-org__sanic-2976": {
+  "fail_to_pass": "0/4",
+  "ok": false,
+  "pass_to_pass_broken": 35
  },
  "sapcc__octavia-f5-provider-driver-70": {
   "fail_to_pass": "1/1",
@@ -3485,6 +3795,11 @@
   "pass_to_pass_broken": 31
  },
  "scitokens__scitokens-202": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "sciunto-org__python-bibtexparser-385": {
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
@@ -3550,6 +3865,11 @@
   "pass_to_pass_broken": 0
  },
  "sendgrid__sendgrid-python-454": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "sendgrid__sendgrid-python-583": {
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
@@ -3684,6 +4004,16 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "spdx__tools-python-757": {
+  "fail_to_pass": "0/3",
+  "ok": false,
+  "pass_to_pass_broken": 1
+ },
+ "sphinx-doc__sphinx-13382": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "sphinx-gallery__sphinx-gallery-638": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -3759,6 +4089,11 @@
   "ok": false,
   "pass_to_pass_broken": 15
  },
+ "streamlink__streamlink-5869": {
+  "fail_to_pass": "0/8",
+  "ok": false,
+  "pass_to_pass_broken": 6
+ },
  "streamlink__streamlink-5881": {
   "fail_to_pass": "0/2",
   "ok": false,
@@ -3819,6 +4154,16 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "tefra__xsdata-834": {
+  "fail_to_pass": "0/2",
+  "ok": false,
+  "pass_to_pass_broken": 11
+ },
+ "tefra__xsdata-994": {
+  "fail_to_pass": "2/2",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "tensorflow__addons-2467": {
   "fail_to_pass": "12/12",
   "ok": true,
@@ -3853,6 +4198,11 @@
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
+ },
+ "timvink__mkdocs-table-reader-plugin-10": {
+  "fail_to_pass": "0/2",
+  "ok": false,
+  "pass_to_pass_broken": 13
  },
  "tkarabela__pysubs2-77": {
   "fail_to_pass": "1/1",
@@ -3891,6 +4241,11 @@
  },
  "tobymao__sqlglot-1819": {
   "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "tobymao__sqlglot-2083": {
+  "fail_to_pass": "7/7",
   "ok": true,
   "pass_to_pass_broken": 0
  },
@@ -3990,6 +4345,11 @@
   "pass_to_pass_broken": 0
  },
  "tobymao__sqlglot-3954": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
+ "tobymao__sqlglot-4007": {
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
@@ -4189,6 +4549,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "typesafehub__conductr-cli-484": {
+  "fail_to_pass": "1/1",
+  "ok": true,
+  "pass_to_pass_broken": 0
+ },
  "typesafehub__conductr-cli-538": {
   "fail_to_pass": "1/1",
   "ok": true,
@@ -4299,6 +4664,11 @@
   "ok": true,
   "pass_to_pass_broken": 0
  },
+ "widdowquinn__pyani-355": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 9
+ },
  "wireservice__csvkit-645": {
   "fail_to_pass": "4/4",
   "ok": false,
@@ -4398,6 +4768,16 @@
   "fail_to_pass": "1/1",
   "ok": true,
   "pass_to_pass_broken": 0
+ },
+ "zopefoundation__zope.mkzeoinstance-18": {
+  "fail_to_pass": "0/1",
+  "ok": false,
+  "pass_to_pass_broken": 27
+ },
+ "zopefoundation__zope.schema-52": {
+  "fail_to_pass": "0/7",
+  "ok": false,
+  "pass_to_pass_broken": 542
  },
  "zulip__zulip-terminal-1194": {
   "fail_to_pass": "6/6",
