@@ -10,7 +10,7 @@
 ## Get the tool
 
 ```bash
-git clone https://github.com/AlexiDN/harness-plugins-benchmark.git
+git clone https://github.com/plugin-bench/harness-plugins-benchmark.git
 cd harness-plugins-benchmark
 docker build -f Dockerfile.base -t benchmark-base:latest .   # shared base image, once
 ```

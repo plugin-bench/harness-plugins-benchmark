@@ -1,8 +1,8 @@
 site_name: Harness Plugins Benchmark
 site_description: Does a plugin for your coding-agent harness actually help? Starting with Claude Code. Baseline vs treatment, hidden tests, every metric side by side.
-site_url: https://alexidn.github.io/harness-plugins-benchmark/
-repo_url: https://github.com/AlexiDN/harness-plugins-benchmark
-repo_name: AlexiDN/harness-plugins-benchmark
+site_url: https://plugin-bench.github.io/harness-plugins-benchmark/
+repo_url: https://github.com/plugin-bench/harness-plugins-benchmark
+repo_name: plugin-bench/harness-plugins-benchmark
 theme:
   name: material
   font: {text: Inter, code: JetBrains Mono}

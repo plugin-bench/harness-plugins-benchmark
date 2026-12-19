@@ -13,7 +13,7 @@ benchmark in [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytai
 
 ## Documentation
 
-Full docs: **https://alexidn.github.io/harness-plugins-benchmark/**
+Full docs: **https://plugin-bench.github.io/harness-plugins-benchmark/**
 
 - [Install](docs/getting-started/install.md) and [quickstart](docs/getting-started/quickstart.md)
 - [The workflow](docs/guide/workflow.md), [calibration](docs/guide/calibration.md), [reading a report](docs/guide/reports.md)
