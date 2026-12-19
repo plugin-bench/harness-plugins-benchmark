@@ -56,7 +56,7 @@ def ensure_proxy(allowed_hosts: list[str]) -> None:
     # Bench processes can run side by side and share the proxy. The first one (exclusive lock) cleans up and
     # starts the proxy, then every one holds a shared lock; only the last one out sweeps, since sweep() removes
     # every bench container. ponytail: a later process trusts the first one's allowlist, and a non-last process
-    # killed by a signal leaves its own containers to finish.
+    # killed by a signal leaves its own containers to finish; if all stop at once none sweeps, the next first one does.
     lock = open("/tmp/benchmark.lock", "a")
     ensure_proxy.lock = lock  # held until exit
     def last_out(remove_proxy=True):
